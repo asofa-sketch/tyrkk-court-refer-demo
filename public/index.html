@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TYRKK Court Refer v2.2</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&display=swap');
+*{box-sizing:border-box}
+body{margin:0;background:#f7f6fb;color:#302d40;font:15px Anuphan,Tahoma,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+button:focus-visible{outline:3px solid #a99bd4}
+aside{width:255px;background:#fff;border-right:1px solid #eae6f2;position:fixed;inset:0 auto 0 0;padding:24px 16px;display:flex;flex-direction:column;overflow-y:auto}
+.brand{display:flex;gap:12px;align-items:center;font-size:19px;font-weight:700;color:#65529a}
+.logo{background:#7865ad;color:white;border-radius:13px;padding:11px;font-size:24px;line-height:1}
+.muted,small{color:#797589}
+small{font-size:12px}
+.nav{border:0;background:transparent;text-align:left;padding:12px 14px;border-radius:9px;color:#625e73;width:100%;margin:3px 0;font-weight:500}
+.nav.active{background:#eee9fa;color:#6953a2;font-weight:600}
+.nav:hover{background:#f3effa}
+.spacer{flex:1}
+main{margin-left:255px;padding:0 32px 40px}
+header{min-height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e8e4ef;gap:12px;padding:10px 0;flex-wrap:wrap}
+.user-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.user-chip{background:#fff;border:1px solid #e4def0;border-radius:10px;padding:6px 12px;display:flex;align-items:center;gap:10px}
+.user-avatar{width:34px;height:34px;border-radius:50%;background:#eee9fa;color:#65529a;display:grid;place-items:center;font-weight:700;font-size:14px}
+.tag{background:#eee9fa;color:#7059a6;padding:4px 9px;border-radius:6px;font-size:12px;display:inline-block}
+.tag.opd{background:#e7f3ff;color:#2b6cb0}
+.tag.ipd{background:#f3e8ff;color:#6b46c1}
+.tag.off{background:#fce8e6;color:#a74b40}
+.btn{border:1px solid #ded8eb;background:#fff;color:#65529a;border-radius:8px;padding:9px 14px;font-weight:600;font-size:14px}
+.btn.sm{padding:6px 10px;font-size:12px}
+.primary{background:#7865ad;color:#fff;border-color:#7865ad}
+.danger{background:#fce8e6;color:#a74b40;border-color:#f5c2be}
+.btn:hover{filter:brightness(.96)}
+h1{font-size:26px;margin:0 0 4px}
+h2{font-size:18px;margin:0}
+p{margin:6px 0}
+.heading{display:flex;justify-content:space-between;align-items:center;margin:26px 0 20px;gap:10px;flex-wrap:wrap}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+.grid-2{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;margin-bottom:18px}
+.card,.panel{background:white;border:1px solid #e8e3f0;border-radius:13px;padding:20px}
+.metric{font-size:30px;font-weight:700;margin-top:8px;color:#65529a}
+.panel{margin-bottom:18px}
+.panelhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.filters{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+input,select,textarea{border:1px solid #dfd9e9;border-radius:8px;padding:9px 11px;background:white;color:#302d40;min-width:0;font-size:14px}
+input:focus,select:focus,textarea:focus{outline:2px solid #b6a5dc}
+input[readonly]{background:#f8f7fb;color:#6f6980}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;font-weight:600;color:#777185;background:#f8f7fb}
+td,th{padding:12px 10px;border-bottom:1px solid #eeeaf4;white-space:nowrap}
+td strong{color:#67539e}
+.scroll{overflow:auto}
+.pill{display:inline-block;border-radius:6px;padding:4px 9px;font-size:12px;font-weight:500}
+.s0{background:#fff2d7;color:#946314}
+.s1{background:#e7efff;color:#365e9f}
+.s2{background:#eee7fc;color:#7254a9}
+.s3{background:#fce8e6;color:#b42318}
+.s4{background:#e0f3e9;color:#287a57}
+.s5{background:#ffedd5;color:#9a3412}
+.s6{background:#f1f5f9;color:#475569}
+.banner{background:#f0ecfa;border:1px solid #e4daf5;border-radius:10px;padding:12px 16px;margin-bottom:18px;color:#685396;font-size:14px}
+.flow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.step{padding:8px 12px;background:#f6f3fb;border-radius:8px;font-size:13px;color:#65529a;font-weight:500}
+.modal{position:fixed;inset:0;background:#30254266;display:none;align-items:center;justify-content:center;padding:20px;z-index:10}
+.modal.show{display:flex}
+.dialog{background:white;border-radius:16px;width:min(680px,100%);max-height:92vh;overflow:auto;padding:24px;box-shadow:0 15px 60px #30254233}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+label{display:grid;gap:6px;font-size:13px;color:#625d72;font-weight:500}
+.wide{grid-column:1/-1}
+textarea{min-height:80px;resize:vertical}
+.actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:18px}
+.timeline{border-left:2px solid #ded5ef;margin:14px 8px;padding-left:16px}
+.event{margin:12px 0;font-size:14px}
+.qr{width:150px;height:150px;margin:14px auto;display:grid;grid-template-columns:repeat(15,1fr);border:8px solid white;outline:1px solid #ddd}
+.qr i{background:#302d40}
+.qr i.off{background:white}
+.center{text-align:center}
+.empty{padding:30px;text-align:center;color:#797589}
+.toast{position:fixed;bottom:20px;right:20px;background:#51427d;color:white;padding:12px 18px;border-radius:9px;display:none;z-index:20;font-size:14px}
+.tabs{display:flex;gap:6px;border-bottom:1px solid #e8e4ef;margin-bottom:16px}
+.tab{border:0;background:transparent;padding:10px 14px;color:#797589;font-weight:600;border-bottom:2px solid transparent}
+.tab.active{color:#65529a;border-bottom-color:#65529a}
+.bar-row{display:flex;align-items:center;gap:10px;margin:10px 0;font-size:13px}
+.bar-label{width:240px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-track{flex:1;background:#f1eef7;height:12px;border-radius:6px;overflow:hidden}
+.bar-fill{background:#7865ad;height:100%;border-radius:6px}
+.bar-val{width:38px;text-align:right;font-weight:600;color:#65529a}
+#refForm input,#refForm select,#refForm textarea{width:100%}
+@media(max-width:950px){
+  .grid-2{grid-template-columns:1fr}
+}
+@media(max-width:850px){
+  aside{position:static;width:100%;padding:14px}
+  aside .spacer{display:none}
+  aside nav{display:flex;overflow:auto}
+  .nav{width:auto;white-space:nowrap}
+  main{margin:0;padding:0 15px 20px}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .fields{grid-template-columns:1fr}
+  .wide{grid-column:auto}
+  .bar-label{width:150px}
+}
+</style>
+</head>
+<body>
+
+<aside>
+  <div class="brand">
+    <span class="logo">⚖</span>
+    <div>Court Refer<br><small>TYRKK • Judicial referral</small></div>
+  </div>
+  <p style="margin:24px 12px 6px" class="muted"><small>เมนูหลัก</small></p>
+  <nav id="nav"></nav>
+  <div class="spacer"></div>
+  <small>SQLite · Standalone Demo</small>
+</aside>
+
+<main>
+  <header>
+    <span class="muted">TYRKK Platform / Court Refer</span>
+    <div class="user-bar" id="userBar"></div>
+  </header>
+  <div id="content"></div>
+</main>
+
+<div class="modal" id="modal"><div class="dialog" id="dialog"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const courts = [
+  'ศาลจังหวัดขอนแก่น',
+  'ศาลแขวงขอนแก่น',
+  'ศาลเยาวชนและครอบครัวจังหวัดขอนแก่น',
+  'ศาลจังหวัดพล',
+  'ศาลจังหวัดชุมแพ',
+  'ศาลจังหวัดอุดรธานี',
+  'ศาลเยาวชนและครอบครัวจังหวัดอุดรธานี',
+  'ศาลจังหวัดมหาสารคาม',
+  'ศาลเยาวชนและครอบครัวจังหวัดมหาสารคาม',
+  'ศาลจังหวัดกาฬสินธุ์',
+  'ศาลจังหวัดร้อยเอ็ด',
+  'ศาลจังหวัดชัยภูมิ',
+  'ศาลจังหวัดเลย',
+  'ศาลจังหวัดหนองบัวลำภู',
+  'ศาลจังหวัดหนองคาย',
+  'ศาลจังหวัดบึงกาฬ',
+  'ศาลจังหวัดสกลนคร',
+  'ศาลจังหวัดนครพนม',
+  'ศาลจังหวัดมุกดาหาร',
+  'ศาลจังหวัดนครราชสีมา',
+  'ศาลจังหวัดบุรีรัมย์',
+  'ศาลจังหวัดสุรินทร์',
+  'ศาลจังหวัดศรีสะเกษ',
+  'ศาลจังหวัดอุบลราชธานี',
+  'ศาลจังหวัดยโสธร',
+  'ศาลจังหวัดอำนาจเจริญ'
+];
+
+const statuses = [
+  'รอตอบรับ',        // 0
+  'ตอบรับแล้ว',       // 1
+  'กำลังบำบัด',       // 2
+  'หลบหนี',          // 3
+  'สิ้นสุดการรักษา',   // 4
+  'ไม่มาตามนัด',      // 5
+  'ขอข้อมูลเพิ่ม'      // 6
+];
+
+const legalBases = [
+  'มาตรา 166',
+  'มาตรา 168',
+  'ป.ม.อ. 56',
+  'ศาลส่งตัวบำบัดระหว่างการพิจารณาของศาลเยาวชน',
+  'อื่น ๆ'
+];
+
+let users=[], data=[], currentUser=null;
+let page = 'all', query = '', filterStatus = 'all', filterType = 'all', filterLegal = 'all';
+let pendingCase = null;
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const today = () => new Date().toISOString().slice(0, 10);
+const fmt = d => d ? new Date(d.includes('T') ? d : d + 'T12:00:00').toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: 'numeric' }) : '—';
+const visible = () => data.filter(x => currentUser && (currentUser.role === 'admin' || currentUser.role === 'hospital' || x.court === currentUser.court));
+
+function show(html) { $('dialog').innerHTML = html; $('modal').classList.add('show'); }
+function closeM() { $('modal').classList.remove('show'); }
+function toast(t) { $('toast').textContent = t; $('toast').style.display = 'block'; setTimeout(() => $('toast').style.display = 'none', 2800); }
+function go(p) {
+  if (p === 'new' && currentUser?.role !== 'court') {
+    toast('กรุณาเข้าสู่ระบบก่อนส่งเคสเข้ารับการบำบัด');
+    openLogin('thaid');
+    return;
+  }
+  page = p; query = ''; filterStatus = 'all'; filterType = 'all'; filterLegal = 'all';
+  render();
+}
+
+function renderHeaderUser() {
+  if (!currentUser) {
+    $('userBar').innerHTML = `
+      <span class="tag">DEMO · ข้อมูลสมมติ</span>
+      <button class="btn primary" onclick="openLogin()">เข้าสู่ระบบ / ThaiD</button>
+    `;
+    return;
+  }
+  const initial = currentUser.name.trim().charAt(0) || 'U';
+  $('userBar').innerHTML = `
+    <span class="tag">DEMO · ข้อมูลสมมติ</span>
+    <div class="user-chip">
+      <div class="user-avatar">${esc(initial)}</div>
+      <div style="line-height:1.25">
+        <strong style="font-size:13px;color:#302d40">${esc(currentUser.name)}</strong><br>
+        <small>${esc(currentUser.org)} · ${currentUser.role.toUpperCase()}</small>
+      </div>
+    </div>
+    <button class="btn sm" onclick="openLogin()">สลับผู้ใช้ / ThaiD</button>
+    <button class="btn sm danger" onclick="logout()">ออกจากระบบ</button>
+  `;
+}
+
+function render() {
+  renderHeaderUser();
+  if (!currentUser) { $('nav').innerHTML=''; $('content').innerHTML='<div class="panel"><h1>เข้าสู่ระบบ Court Refer</h1><p>ระบบทดลองเท่านั้น — ห้ามใช้ข้อมูลจริง</p><button class="btn primary" onclick="openLogin(\'pass\')">เข้าสู่ระบบ</button></div>'; return; }
+  if (currentUser && currentUser.role !== 'admin' && page === 'users') page = 'all';
+
+  let menus = [['all','▦  แดชบอร์ด'], ...(currentUser.role==='court' ? [['new','＋  ส่งเคสเข้ารับการบำบัด']] : []), ...[0,1,2,6,3,5,4].map(i=>['s'+i, statuses[i]+' ('+visible().filter(x=>x.status===i).length+')'])];
+  if (currentUser && currentUser.role === 'admin') {
+    menus.push(['users', '⚙  จัดการสมาชิก & สิทธิ์']);
+  }
+
+  $('nav').innerHTML = menus.map(([p, t]) => `<button class="nav ${page === p ? 'active' : ''}" onclick="go('${p}')">${t}</button>`).join('');
+
+  if (page === 'new') { createCase(); return; }
+  if (page === 'users') { renderUsers(); return; }
+
+  let list = visible();
+  let opdCount = list.filter(x => x.treatType === 'OPD').length;
+  let ipdCount = list.filter(x => x.treatType === 'IPD').length;
+  let maxLegal = Math.max(1, ...legalBases.map(l => list.filter(x => x.legal === l).length));
+
+  let titles = {
+    all: 'แดชบอร์ดภาพรวมและรายงานตามคดี/มาตรา',
+    in: 'รายการรอตอบรับ / ขอข้อมูลเพิ่ม',
+    treat: 'ติดตามการบำบัด (ตอบรับแล้ว / กำลังบำบัด / หลบหนี / ไม่มาตามนัด)',
+    closed: 'รายการสิ้นสุดการรักษา'
+  };
+
+  $('content').innerHTML = `
+    <div class="heading">
+      <div>
+        <h1>${(titles[page] || statuses[Number(page.slice(1))])}</h1>
+        <p class="muted">${currentUser ? esc(currentUser.org) : 'โหมดดูภาพรวม (กรุณาเข้าสู่ระบบเพื่อส่งเคส)'} · ระบบส่งต่อระหว่างศาลเขตภาคอีสาน และ รพ.ธัญญารักษ์ขอนแก่น</p>
+      </div>
+      <div style="display:flex;gap:8px">
+        ${page === 'all' ? '<button class="btn" onclick="window.print()">พิมพ์รายงาน</button>' : ''}
+        ${currentUser.role==='court'?'<button class="btn primary" onclick="go(\'new\')">＋ ส่งเคสเข้ารับการบำบัด</button>':''}<button class="btn" onclick="refreshView()">รีเฟรชข้อมูล</button>
+      </div>
+    </div>
+
+    <div class="banner">ระบบทดลอง SQLite • ห้ามใช้ข้อมูลจริง • การเปลี่ยนสถานะต้องยืนยันรหัสผ่านบัญชีปัจจุบัน</div>
+
+    ${page === 'all' ? `
+      <div class="cards">
+        <div class="card"><span class="muted">เคสทั้งหมด</span><div class="metric">${list.length}</div><small>OPD ${opdCount} · IPD ${ipdCount}</small></div>
+        ${[0,1,2,6,3,5,4].map(i=>`<button class="card" style="text-align:left;color:inherit;font:inherit" onclick="go('s${i}')"><span class="muted">${statuses[i]}</span><div class="metric">${list.filter(x=>x.status===i).length}</div><small>รายการ · ดูรายละเอียด →</small></button>`).join('')}
+      </div>
+
+      <div class="grid-2">
+        <div class="panel" style="margin-bottom:0">
+          <div class="panelhead"><h2>รายงานสรุปตามฐานกฎหมาย / มาตรา</h2><small>รวม ${list.length} ราย</small></div>
+          ${legalBases.map(l => {
+            let n = list.filter(x => x.legal === l).length;
+            return `<div class="bar-row"><div class="bar-label" title="${esc(l)}">${esc(l)}</div><div class="bar-track"><div class="bar-fill" style="width:${(n / maxLegal) * 100}%"></div></div><div class="bar-val">${n}</div></div>`;
+          }).join('')}
+        </div>
+        <div class="panel" style="margin-bottom:0">
+          <div class="panelhead"><h2>สรุปรูปแบบการรับเข้าบำบัด</h2></div>
+          <div class="bar-row"><div class="bar-label" style="width:140px">OPD (ผู้ป่วยนอก)</div><div class="bar-track"><div class="bar-fill" style="background:#2b6cb0;width:${list.length ? (opdCount / list.length) * 100 : 0}%"></div></div><div class="bar-val">${opdCount}</div></div>
+          <div class="bar-row"><div class="bar-label" style="width:140px">IPD (ผู้ป่วยใน)</div><div class="bar-track"><div class="bar-fill" style="background:#6b46c1;width:${list.length ? (ipdCount / list.length) * 100 : 0}%"></div></div><div class="bar-val">${ipdCount}</div></div>
+          <hr style="border:0;border-top:1px solid #eeeaf4;margin:16px 0">
+          <small class="muted">ขั้นตอนการดำเนินงาน</small>
+          <div class="flow" style="margin-top:8px">
+            ${['ศาลส่งตัว', 'รพ. ตอบรับ', 'กำลังบำบัด', 'หลบหนี/ไม่มา', 'สิ้นสุดการรักษา'].map((s, i) => `<span class="step">${i + 1}. ${s}</span>`).join('')}
+          </div>
+        </div>
+      </div>
+    ` : ''}
+
+    <div class="panel">
+      <div class="panelhead"><h2>ทะเบียนรายการส่งต่อตามชื่อคดีและมาตรา</h2><small id="count"></small></div>
+      <div class="filters">
+        <input placeholder="ค้นหาเลขส่งต่อ / ผู้ป่วย / เลขคดี / ชื่อคดี / ผู้นำส่ง" oninput="query=this.value;rows()" value="${esc(query)}" style="flex:1;min-width:220px">
+        <select onchange="filterType=this.value;rows()">
+          <option value="all">ทุกประเภท (OPD/IPD)</option>
+          <option value="OPD" ${filterType === 'OPD' ? 'selected' : ''}>OPD (ผู้ป่วยนอก)</option>
+          <option value="IPD" ${filterType === 'IPD' ? 'selected' : ''}>IPD (ผู้ป่วยใน)</option>
+        </select>
+        <select onchange="filterLegal=this.value;rows()">
+          <option value="all">ทุกฐานกฎหมาย</option>
+          ${legalBases.map(l => `<option value="${l}" ${filterLegal === l ? 'selected' : ''}>${l}</option>`).join('')}
+        </select>
+        <select onchange="filterStatus=this.value;rows()">
+          <option value="all">ทุกสถานะ</option>
+          ${statuses.map((s, i) => `<option value="${i}" ${filterStatus == i ? 'selected' : ''}>${s}</option>`).join('')}
+        </select>
+      </div>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>เลขส่งต่อ / วันที่</th>
+              <th>ผู้ป่วย / รูปแบบ</th>
+              <th>เลขคดี / ชื่อคดี</th>
+              <th>ฐานกฎหมาย</th>
+              <th>ศาลต้นทาง / ผู้นำส่ง</th>
+              <th>สถานะ</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </div>
+  `;
+  rows();
+}
+
+function rows() {
+  let arr = visible().filter(x => {
+    let byPage = page === 'all' || page === 's'+x.status ||
+      (page === 'in' && [0, 6].includes(x.status)) ||
+      (page === 'treat' && [1, 2, 3, 5].includes(x.status)) ||
+      (page === 'closed' && x.status === 4);
+    let byStatus = filterStatus === 'all' || x.status == filterStatus;
+    let byType = filterType === 'all' || x.treatType === filterType;
+    let byLegal = filterLegal === 'all' || x.legal === filterLegal;
+    let byQuery = [x.id, x.name, x.caseNo, x.caseName, x.legal, x.court, x.escortOfficer || ''].join(' ').toLowerCase().includes(query.toLowerCase());
+    return byPage && byStatus && byType && byLegal && byQuery;
+  });
+
+  $('count').textContent = arr.length + ' รายการ';
+  $('rows').innerHTML = arr.map(x => `
+    <tr>
+      <td><strong>${esc(x.id)}</strong><br><small>${fmt(x.date)}</small></td>
+      <td>${esc(x.name)}<br><span class="tag ${x.treatType === 'OPD' ? 'opd' : 'ipd'}">${x.treatType}</span></td>
+      <td>${esc(x.caseNo)}<br><small>${esc(x.caseName || '—')}</small></td>
+      <td>${esc(x.legal)}${x.legal === 'อื่น ๆ' && x.legalOther ? `<br><small>(${esc(x.legalOther)})</small>` : ''}</td>
+      <td>${esc(x.court)}<br><small>${esc(x.escortOfficer || x.officer || '—')}</small></td>
+      <td><span class="pill s${x.status}">${statuses[x.status]}</span></td>
+      <td><button class="btn sm" onclick="detail('${x.id}')">รายละเอียด →</button></td>
+    </tr>
+  `).join('') || '<tr><td colspan="7" class="empty">ไม่พบรายการที่ตรงเงื่อนไข</td></tr>';
+}
+
+function createCase() {
+  if (!currentUser) {
+    go('all');
+    openLogin('thaid');
+    return;
+  }
+  const defaultCourt = currentUser.court || courts[0];
+  $('content').innerHTML = `
+    <div class="heading">
+      <div><h1>สร้างใบส่งตัวผู้ป่วยจากศาล</h1><p class="muted">กรอกข้อมูลที่จำเป็นเพื่อประสานการเข้ารับการบำบัด</p></div>
+      <button class="btn" onclick="go('all')">← กลับแดชบอร์ด</button>
+    </div>
+    <div class="banner">ผู้ส่งต้องเข้าสู่ระบบก่อนใช้งาน • ชื่อเจ้าหน้าที่ผู้รับผิดชอบดึงจากบัญชีที่ล็อกอินอัตโนมัติ</div>
+    <form id="refForm" onsubmit="event.preventDefault();saveCasePreview()">
+      <div class="panel">
+        <div class="panelhead"><h2>01 ข้อมูลหน่วยงานต้นทาง</h2><span class="tag">ล็อกอินแล้ว</span></div>
+        <div class="fields">
+          <label>ศาลต้นทาง (เขตภาคอีสาน) *
+  <select id="courtSel" required>
+    ${courts.map(c => `<option value="${esc(c)}" ${c === defaultCourt ? 'selected' : ''}>${esc(c)}</option>`).join('')}
+  </select>
+</label>
+		
+          </label>
+          <label>เจ้าหน้าที่ผู้รับผิดชอบ (ตามบัญชีที่ล็อกอิน)
+            <input readonly id="officer" value="${esc(currentUser.name)}">
+          </label>
+          <label>วันที่ส่งตัว *
+            <input id="sendDate" type="date" required value="${today()}">
+          </label>
+          <label>โรงพยาบาลปลายทาง
+            <input readonly value="รพ.ธัญญารักษ์ขอนแก่น">
+          </label>
+          <label class="wide">ชื่อเจ้าหน้าที่ผู้นำส่ง *
+            <input id="escortOfficer" required placeholder="เช่น นายกอไก่ ใจดี เจ้าพนักงานอัยการศาลเยาวชน">
+          </label>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panelhead"><h2>02 ข้อมูลผู้ถูกส่งตัว</h2><small>* จำเป็น</small></div>
+        <div class="fields">
+          <label class="wide">ชื่อ-นามสกุล *
+            <input id="name" required maxlength="120" placeholder="ผู้ป่วยตัวอย่าง G">
+          </label>
+          <label>CID (เลขประจำตัวประชาชน 13 หลัก) *
+            <input id="citizenId" required maxlength="13" minlength="13" pattern="[0-9]{13}" inputmode="numeric" placeholder="เช่น 1409900123456">
+          </label>
+          <label>เบอร์ติดต่อ (ถ้ามี)
+            <input id="phone" type="tel" maxlength="30" placeholder="08x-xxx-xxxx">
+          </label>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panelhead"><h2>03 ข้อมูลการส่งตัว</h2></div>
+        <div class="fields">
+          <label>เลขคดี / เลขหนังสือ *
+            <input id="caseNo" required maxlength="100" placeholder="ดำ 107/2569">
+          </label>
+          <label>วัตถุประสงค์ (รูปแบบการส่งบำบัด) *
+            <select id="treatType" required>
+              <option value="OPD">ส่งบำบัดแบบ OPD (ผู้ป่วยนอก)</option>
+              <option value="IPD">ส่งบำบัดแบบ IPD (ผู้ป่วยใน)</option>
+            </select>
+          </label>
+          <label>ชื่อคดี / ข้อหา *
+            <input id="caseName" required placeholder="เช่น คดีเสพยาเสพติดให้โทษ">
+          </label>
+          <label>ฐานกฎหมาย / มาตราในการส่งตัว *
+            <select id="legal" onchange="$('legalOtherWrap').style.display=this.value==='อื่น ๆ'?'grid':'none'">
+              ${legalBases.map(l => `<option value="${l}">${l}</option>`).join('')}
+            </select>
+          </label>
+          <label id="legalOtherWrap" class="wide" style="display:none">ระบุฐานกฎหมายเพิ่มเติม
+            <input id="legalOther" placeholder="ระบุรายละเอียดเพิ่มเติม">
+          </label>
+          <label>กำหนดรายงานตัว (ถ้ามี)
+            <input id="arrivalDue" type="date">
+          </label>
+          <label>กำหนดรายงานผล (ถ้ามี)
+            <input id="due" type="date">
+          </label>
+          <label class="wide">รายละเอียดเพิ่มเติม / เงื่อนไข (ถ้ามี)
+            <textarea id="courtNote" maxlength="1000" placeholder="เฉพาะข้อมูลที่จำเป็นต่อการประสานงาน"></textarea>
+          </label>
+          <label class="wide">แนบหนังสือส่งตัว / คำสั่งศาล (จำลอง)
+            <input id="doc" type="file" accept=".pdf,.png,.jpg,.jpeg">
+            <small>บันทึกเฉพาะชื่อไฟล์ ไม่อ่านหรืออัปโหลดเอกสาร</small>
+          </label>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="actions">
+          <button type="button" class="btn" onclick="fillDemo()">เติมข้อมูลตัวอย่าง</button>
+          <button type="reset" class="btn">ล้างข้อมูล</button>
+          <button class="btn primary">ตรวจสอบก่อนส่งตัว →</button>
+        </div>
+      </div>
+    </form>
+  `;
+}
+
+function fillDemo() {
+  $('escortOfficer').value = 'นายกอไก่ ใจดี เจ้าพนักงานอัยการศาลเยาวชน';
+  $('name').value = 'ผู้ป่วยตัวอย่าง G';
+  $('citizenId').value = 'DEMO-P007';
+  $('phone').value = '';
+  $('caseNo').value = 'ดำ 107/2569';
+  $('caseName').value = 'คดีเสพยาเสพติดให้โทษประเภท 1';
+  $('courtNote').value = 'ส่งตัวเข้ารับการบำบัดตามคำสั่งศาล';
+}
+
+function saveCasePreview() {
+  pendingCase = {
+    court: $('courtSel').value,
+    officer: currentUser.name,
+    escortOfficer: $('escortOfficer').value.trim(),
+    date: $('sendDate').value,
+    name: $('name').value.trim(),
+    citizenId: $('citizenId').value.trim(),
+    phone: $('phone').value.trim(),
+    caseNo: $('caseNo').value.trim(),
+    caseName: $('caseName').value.trim(),
+    treatType: $('treatType').value,
+    legal: $('legal').value,
+    legalOther: $('legalOther').value.trim(),
+    arrivalDue: $('arrivalDue').value,
+    due: $('due').value,
+    courtNote: $('courtNote').value.trim(),
+    doc: $('doc').files[0]?.name || '',
+    status: 0
+  };
+  let x = pendingCase;
+  show(`
+    <h2>ตรวจสอบข้อมูลก่อนส่งตัว</h2>
+    <div class="fields">
+      <div><small>ศาลต้นทาง</small><p>${esc(x.court)}</p></div>
+      <div><small>วันที่ส่งตัว</small><p>${fmt(x.date)}</p></div>
+      <div><small>เจ้าหน้าที่ผู้รับผิดชอบ</small><p>${esc(x.officer)}</p></div>
+      <div><small>เจ้าหน้าที่ผู้นำส่ง</small><p>${esc(x.escortOfficer)}</p></div>
+      <div><small>ผู้ถูกส่งตัว</small><p>${esc(x.name)}</p></div>
+      <div><small>รหัสอ้างอิงบุคคล (ข้อมูลสมมติ)</small><p>${esc(x.citizenId)}</p></div>
+      <div><small>เลขคดี / ชื่อคดี</small><p>${esc(x.caseNo)} · ${esc(x.caseName)}</p></div>
+      <div><small>วัตถุประสงค์</small><p>ส่งบำบัดแบบ ${x.treatType}</p></div>
+      <div class="wide"><small>ฐานกฎหมาย</small><p>${esc(x.legal)}${x.legalOther ? ` (${esc(x.legalOther)})` : ''}</p></div>
+    </div>
+    <div class="actions">
+      <button class="btn" onclick="closeM()">กลับไปแก้ไข</button>
+      <button class="btn primary" onclick="confirmCase()">ยืนยันส่งตัว</button>
+    </div>
+  `);
+}
+
+async function confirmCase(){ if(!pendingCase)return; try{await api('/api/referrals',pendingCase);pendingCase=null;closeM();await refresh();go('s0');toast('บันทึกเคสลงฐานข้อมูลแล้ว');}catch(e){toast(e.message);} }
+
+function detail(id) {
+  let x = data.find(v => v.id === id);
+  if (!x) return;
+  let canEdit = currentUser && (currentUser.role === 'hospital' || currentUser.role === 'admin') && currentUser.canChangeStatus;
+  let courtCanReply = currentUser && currentUser.role === 'court' && x.status === 6 && currentUser.canChangeStatus;
+
+  let buttons = [];
+  if (canEdit) {
+    if (x.status === 0) buttons = [['ตอบรับเคส', 1], ['ขอข้อมูลเพิ่ม', 6]];
+    else if (x.status === 1) buttons = [['เริ่มบำบัด (กำลังบำบัด)', 2], ['ไม่มาตามนัด', 5], ['ขอข้อมูลเพิ่ม',6]];
+    else if (x.status === 2) buttons = [['สิ้นสุดการรักษา', 4], ['หลบหนี', 3], ['ไม่มาตามนัด', 5], ['ขอข้อมูลเพิ่ม',6]];
+    else if (x.status === 3 || x.status === 5) buttons = [['กลับเข้าสู่การบำบัด', 2], ['สิ้นสุดการรักษา', 4], ['ขอข้อมูลเพิ่ม',6]];
+    else if (x.status === 6) buttons = [['ตอบรับเคส', 1]];
+  } else if (courtCanReply) {
+    buttons = [['ส่งข้อมูลเพิ่มเติมให้ รพ.', 0]];
+  }
+
+  show(`
+    <div class="panelhead"><h2>${x.id}</h2><span class="pill s${x.status}">${statuses[x.status]}</span></div>
+    <div class="fields">
+      <div><small>ผู้ป่วย</small><p>${esc(x.name)}</p></div>
+      <div><small>รหัสอ้างอิงบุคคล (ข้อมูลสมมติ)</small><p>${esc(x.citizenId || '—')}</p></div>
+      <div><small>รูปแบบการรักษา</small><p><span class="tag ${x.treatType === 'OPD' ? 'opd' : 'ipd'}">${x.treatType}</span></p></div>
+      <div><small>เบอร์ติดต่อ</small><p>${esc(x.phone || '—')}</p></div>
+      <div><small>เลขคดี / ชื่อคดี</small><p>${esc(x.caseNo)}<br><small>${esc(x.caseName || '—')}</small></p></div>
+      <div><small>ฐานกฎหมาย</small><p>${esc(x.legal)}${x.legalOther ? ` (${esc(x.legalOther)})` : ''}</p></div>
+      <div><small>ศาลต้นทาง</small><p>${esc(x.court)}</p></div>
+      <div><small>วันที่ส่งตัว</small><p>${fmt(x.date)}</p></div>
+      <div><small>เจ้าหน้าที่ผู้รับผิดชอบ (User)</small><p>${esc(x.officer || '—')}</p></div>
+      <div><small>เจ้าหน้าที่ผู้นำส่ง</small><p>${esc(x.escortOfficer || '—')}</p></div>
+      <div class="wide"><small>หมายเหตุ / รายละเอียดเพิ่มเติม</small><p>${esc(x.note || x.courtNote || '—')}</p></div>
+    </div>
+    <h2>ประวัติการดำเนินงาน</h2>
+    <div class="timeline">
+      ${x.events.slice().reverse().map(e => `<div class="event">${esc(e.text)} <small>(${esc(e.by || '')})</small><br><small>${fmt(e.at)}</small></div>`).join('')}
+    </div>
+    <div class="actions">
+      <button class="btn" onclick="closeM()">ปิด</button>
+      ${buttons.map(([t, s]) => `<button class="btn ${s === 3 ? 'danger' : 'primary'}" onclick="confirmStatusChange('${id}',${s})">${t}</button>`).join('')}
+    </div>
+  `);
+}
+
+function confirmStatusChange(id, newStatus) {
+  show(`
+    <h2>ยืนยันสิทธิ์เพื่อเปลี่ยนสถานะ</h2>
+    <p class="muted">เปลี่ยนสถานะเป็น: <strong>${statuses[newStatus]}</strong></p>
+    <form onsubmit="event.preventDefault();applyStatus('${id}',${newStatus})">
+      <div class="fields">
+        <label class="wide">Username ผู้ดำเนินการ *<input id="auth_u" readonly required value="${esc(currentUser?.username || '')}"></label>
+        <label class="wide">Password *<input id="auth_p" type="password" required placeholder="รหัสผ่านบัญชีทดลอง"></label>
+        <label class="wide">หมายเหตุ / ผลการรักษา (บังคับสำหรับขอข้อมูลเพิ่ม หลบหนี ไม่มาตามนัด สิ้นสุด และตอบกลับ)<textarea id="st_note" maxlength="1000"></textarea></label>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn" onclick="detail('${id}')">กลับ</button>
+        <button class="btn primary">ยืนยัน</button>
+      </div>
+    </form>
+  `);
+}
+
+async function applyStatus(id,newStatus){let x=data.find(v=>v.id===id);try{await api('/api/status',{id,status:newStatus,version:x.version,password:$('auth_p').value,note:$('st_note').value});await refresh();go('s'+newStatus);detail(id);toast('บันทึกสถานะลงฐานข้อมูลแล้ว');}catch(e){toast(e.message);} }
+
+function renderUsers() {
+  if (!currentUser || currentUser.role !== 'admin') return;
+  $('content').innerHTML = `
+    <div class="heading">
+      <div><h1>จัดการสมาชิกและจำกัดสิทธิ์การใช้งาน</h1><p class="muted">กำหนดบัญชี รหัสผ่าน และสิทธิ์การเปลี่ยนสถานะ</p></div>
+      <button class="btn primary" onclick="openUserModal()">＋ เพิ่มผู้ใช้งาน</button>
+    </div>
+    <div class="panel"><div class="scroll"><table>
+      <thead><tr><th>Username</th><th>ชื่อ-นามสกุล / หน่วยงาน</th><th>บทบาท</th><th>สิทธิ์เปลี่ยนสถานะ</th><th>สถานะ</th><th>จัดการ</th></tr></thead>
+      <tbody>
+        ${users.map(u => `
+          <tr>
+            <td><strong>${esc(u.username)}</strong></td>
+            <td>${esc(u.name)}<br><small>${esc(u.org)}</small></td>
+            <td><span class="tag">${u.role.toUpperCase()}</span></td>
+            <td><button class="btn sm ${u.canChangeStatus ? 'primary' : ''}" onclick="toggleStatusPerm('${u.id}')">${u.canChangeStatus ? 'อนุญาต' : 'ระงับสิทธิ์'}</button></td>
+            <td><span class="tag ${u.active ? '' : 'off'}">${u.active ? 'ใช้งานปกติ' : 'ปิดใช้งาน'}</span></td>
+            <td>
+              <button class="btn sm" onclick="toggleUserActive('${u.id}')">${u.active ? 'ปิดบัญชี' : 'เปิดบัญชี'}</button>
+              <button class="btn sm" onclick="resetUserPass('${u.id}')">เปลี่ยนรหัสผ่าน</button>
+            </td>
+          </tr>
+        `).join('')}
+      </tbody>
+    </table></div></div>
+  `;
+}
+
+async function userAction(id,action,password){try{await api('/api/users',{id,action,password});await refresh();render();toast('บันทึกแล้ว');}catch(e){toast(e.message);}}
+function toggleStatusPerm(id){userAction(id,'permission')}
+function toggleUserActive(id){userAction(id,'active')}
+function resetUserPass(id){let p=prompt('กำหนดรหัสผ่านใหม่');if(p)userAction(id,'password',p)}
+
+function openUserModal() {
+  show(`
+    <h2>เพิ่มผู้ใช้งานระบบ</h2>
+    <form onsubmit="event.preventDefault();addUser()">
+      <div class="fields">
+        <label>Username *<input id="nu_user" required></label>
+        <label>Password *<input id="nu_pass" type="password" required value="1234"></label>
+        <label class="wide">ชื่อ-นามสกุล / ตำแหน่ง *<input id="nu_name" required></label>
+        <label>บทบาท<select id="nu_role" onchange="$('nu_court_wrap').style.display=this.value==='court'?'grid':'none'">
+          <option value="hospital">เจ้าหน้าที่โรงพยาบาล</option>
+          <option value="court">เจ้าหน้าที่ศาล</option>
+          <option value="admin">Admin ผู้ดูแลระบบ</option>
+        </select></label>
+        <label id="nu_court_wrap" style="display:none">สังกัดศาล<select id="nu_court">${courts.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('')}</select></label>
+      </div>
+      <div class="actions"><button type="button" class="btn" onclick="closeM()">ยกเลิก</button><button class="btn primary">บันทึก</button></div>
+    </form>
+  `);
+}
+async function addUser(){try{await api('/api/users',{action:'add',username:$('nu_user').value,password:$('nu_pass').value,name:$('nu_name').value,role:$('nu_role').value,court:$('nu_court').value});await refresh();closeM();render();}catch(e){toast(e.message);}}
+
+async function api(path,payload){const r=await fetch(path,{method:payload===undefined?'GET':'POST',headers:{'Content-Type':'application/json'},...(payload===undefined?{}:{body:JSON.stringify(payload)})});const v=await r.json();if(!r.ok)throw Error(v.error||'API error');return v;}
+async function refresh(){const v=await api('/api/state');currentUser=v.user;data=v.data;users=v.users;}
+async function refreshView(){try{await refresh();render();}catch(e){toast(e.message);}}
+function openLogin(tab='pass'){show(`<h2>เข้าสู่ระบบทดลอง</h2><p class="muted">ThaiD ยังไม่เชื่อมต่อจริง · ใช้บัญชีทดสอบเท่านั้น</p><form onsubmit="event.preventDefault();doPassLogin()"><div class="fields"><label class="wide">Username<input id="l_user" required placeholder="court_kk / tyrkk / admin"></label><label class="wide">Password<input id="l_pass" required type="password"></label></div><p>บัญชีทดลอง: court_kk, court_ud, court_mk, tyrkk, admin / 1234</p><div class="actions"><button type="button" class="btn" onclick="closeM()">ยกเลิก</button><button class="btn primary">เข้าสู่ระบบ</button></div></form>`);}
+async function doPassLogin(){try{await api('/api/login',{username:$('l_user').value,password:$('l_pass').value});await refresh();closeM();go('all');}catch(e){toast(e.message);}}
+async function logout(){try{await api('/api/logout',{});currentUser=null;data=[];users=[];closeM();go('all');}catch(e){toast(e.message);}}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeM(); });
+refresh().then(render).catch(()=>{render();openLogin();});
+</script>
+</body>
+</html>
