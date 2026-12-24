@@ -1,0 +1,10 @@
+PRAGMA foreign_keys=ON;
+CREATE TABLE IF NOT EXISTS organizations(name TEXT PRIMARY KEY);
+CREATE TABLE IF NOT EXISTS users(id TEXT PRIMARY KEY, username TEXT UNIQUE NOT NULL, password_hash TEXT NOT NULL, name TEXT NOT NULL, role TEXT CHECK(role IN ('court','hospital','admin')), court TEXT REFERENCES organizations(name), org TEXT NOT NULL, active INTEGER NOT NULL DEFAULT 1, canChangeStatus INTEGER NOT NULL DEFAULT 1);
+CREATE TABLE IF NOT EXISTS statuses(id INTEGER PRIMARY KEY, label TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS referrals(id TEXT PRIMARY KEY, court TEXT NOT NULL REFERENCES organizations(name), officer TEXT NOT NULL, escortOfficer TEXT NOT NULL, name TEXT NOT NULL, citizenId TEXT NOT NULL, phone TEXT NOT NULL DEFAULT '', caseNo TEXT NOT NULL, caseName TEXT NOT NULL, legal TEXT NOT NULL, legalOther TEXT NOT NULL DEFAULT '', treatType TEXT CHECK(treatType IN ('OPD','IPD')), date TEXT NOT NULL, arrivalDue TEXT DEFAULT '', due TEXT DEFAULT '', courtNote TEXT DEFAULT '', doc TEXT DEFAULT '', note TEXT DEFAULT '', status INTEGER NOT NULL REFERENCES statuses(id), version INTEGER NOT NULL DEFAULT 1, updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS events(id INTEGER PRIMARY KEY AUTOINCREMENT, referral_id TEXT NOT NULL REFERENCES referrals(id), old_status INTEGER REFERENCES statuses(id), new_status INTEGER NOT NULL REFERENCES statuses(id), text TEXT NOT NULL, at TEXT NOT NULL, actor_id TEXT REFERENCES users(id), by_name TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS sequences(year INTEGER PRIMARY KEY, last_number INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS idx_referrals_court_status ON referrals(court,status);
+CREATE INDEX IF NOT EXISTS idx_events_referral ON events(referral_id,id);
+CREATE VIEW IF NOT EXISTS status_counts AS SELECT court,status,COUNT(*) AS total FROM referrals GROUP BY court,status;
