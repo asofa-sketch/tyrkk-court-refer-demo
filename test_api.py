@@ -26,3 +26,6 @@ with tempfile.TemporaryDirectory() as tmp:
     server.init(); assert state(hospital)['status']==4
     with server.db() as c: assert c.execute('PRAGMA integrity_check').fetchone()[0]=='ok'
     srv.shutdown(); print('PASS: persistent records, state transitions, history, access scope, stale update, integrity')
+
+DOS
+python test_api.py
